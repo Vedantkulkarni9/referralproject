@@ -1,0 +1,199 @@
+<!-- Header -->
+<header class="header">
+  <nav class="nav">
+    <div class="nav-container">
+      <div class="nav-left">
+        <div class="nav-logo">
+          <i class="fas fa-users"></i>
+          <span>Referral Network</span>
+        </div>
+      </div>
+      <ul class="nav-menu">
+        <li><a href="#home" class="active">Home</a></li>
+        <li><a href="#profile">About Us</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="btn-primary">Get Started</button>
+        <app-logout></app-logout>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<!-- Hero Section -->
+<section class="hero" id="home">
+  <div class="hero-container">
+    <div class="hero-content">
+      <p class="welcome-message" *ngIf="currentUserName">
+        Welcome {{ currentUserName }}
+      </p>
+      <h1 class="hero-title">
+        Build Your Network Through
+        <span class="highlight">Referrals</span>
+      </h1>
+      <p class="hero-subtitle">
+        Connect with like-minded professionals, grow your network, and unlock new opportunities
+        through our intelligent referral system.
+      </p>
+      <div class="hero-stats">
+        <div class="stat">
+          <div class="stat-number">10K+</div>
+          <div class="stat-label">Active Users</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">50K+</div>
+          <div class="stat-label">Successful Referrals</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">95%</div>
+          <div class="stat-label">Success Rate</div>
+        </div>
+      </div>
+      <div class="hero-actions">
+        <button class="btn-primary btn-large" routerLink="/openings">Start Referring Today</button>
+        <button class="btn-secondary btn-large">Learn More</button>
+      </div>
+    </div>
+    <div class="hero-image">
+      <div class="floating-card card-1">
+        <i class="fas fa-user-plus"></i>
+        <h4>New Connection</h4>
+        <p>John Doe joined your network</p>
+      </div>
+      <div class="floating-card card-2">
+        <i class="fas fa-handshake"></i>
+        <h4>Referral Success</h4>
+        <p>3 referrals converted this month</p>
+      </div>
+      <div class="floating-card card-3">
+        <i class="fas fa-chart-line"></i>
+        <h4>Network Growth</h4>
+        <p>+25% growth in connections</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Posts Section -->
+<section class="posts-section">
+  <div class="container">
+    <h2>Share Your Referral Request</h2>
+    <app-post></app-post>
+  </div>
+</section>
+
+<!-- Features Section -->
+<section class="features" id="features">
+  <div class="container">
+    <div class="section-header">
+      <h2>Why Choose Our Referral Network?</h2>
+      <p>Discover the powerful features that make our platform the perfect choice for building meaningful professional connections.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">
+          <i class="fas fa-search"></i>
+        </div>
+        <h3>Smart Matching</h3>
+        <p>Our AI-powered algorithm finds the perfect referral opportunities based on your professional profile and network.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <i class="fas fa-shield-alt"></i>
+        </div>
+        <h3>Verified Network</h3>
+        <p>All users are verified professionals, ensuring quality connections and trustworthy referrals.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <i class="fas fa-bell"></i>
+        </div>
+        <h3>Real-time Updates</h3>
+        <p>Get instant notifications about new opportunities, successful referrals, and network growth.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <i class="fas fa-analytics"></i>
+        </div>
+        <h3>Analytics Dashboard</h3>
+        <p>Track your referral success, network growth, and engagement metrics with detailed analytics.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <i class="fas fa-mobile-alt"></i>
+        </div>
+        <h3>Mobile Optimized</h3>
+        <p>Access your network and manage referrals on the go with our responsive mobile interface.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <i class="fas fa-lock"></i>
+        </div>
+        <h3>Privacy First</h3>
+        <p>Your data is secure with enterprise-grade encryption and privacy controls.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta">
+  <div class="container">
+    <div class="cta-content">
+      <h2>Ready to Expand Your Network?</h2>
+      <p>Join thousands of professionals who are already growing their careers through our referral platform.</p>
+      <button class="btn-primary btn-large">Join the Network</button>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-content">
+      <div class="footer-section">
+        <div class="footer-logo">
+          <i class="fas fa-users"></i>
+          <span>Referral Network</span>
+        </div>
+        <p>Building meaningful professional connections through intelligent referrals.</p>
+        <div class="social-links">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+      <div class="footer-section">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="#">How it Works</a></li>
+          <li><a href="#">Pricing</a></li>
+          <li><a href="#">API</a></li>
+          <li><a href="#">Security</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#">Help Center</a></li>
+          <li><a href="#">Contact Us</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Press</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2024 Referral Network. All rights reserved.</p>
+    </div>
+  </div>
+</footer>

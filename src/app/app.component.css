@@ -1,0 +1,26 @@
+.app-nav {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 20px;
+  background: #1976d2;
+  color: #fff;
+}
+
+.app-nav a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.app-nav a.active {
+  text-decoration: underline;
+}
+
+.app-nav-logout {
+  margin-left: auto;
+}
+ 
+main {
+  padding: 20px;
+}

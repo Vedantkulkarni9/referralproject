@@ -1,0 +1,134 @@
+<div class="login-container">
+  <div class="login-card">
+    <div class="logo-section">
+      <div class="logo">
+        <i class="fas fa-users"></i>
+      </div>
+      <h1 class="main-title">Referral Network</h1>
+    </div>
+
+    <div class="welcome-text">
+      <h2>Welcome Back</h2>
+      <p class="subtitle">Sign in to your account to continue</p>
+    </div>
+
+    <form #loginForm="ngForm" (ngSubmit)="onSubmit(loginForm)">
+      <!-- Email -->
+      <div class="form-group">
+        <label for="email">
+          <i class="fas fa-envelope"></i>
+          Email Address
+        </label>
+        <div class="input-wrapper">
+          <input
+            id="email"
+            type="email"
+            name="email"
+            [(ngModel)]="user.email"
+            #email="ngModel"
+            required
+            email
+            placeholder="Enter your email"
+          />
+        </div>
+        <small class="error-message" *ngIf="email.invalid && email.touched">
+          <i class="fas fa-exclamation-circle"></i>
+          Valid email is required
+        </small>
+      </div>
+
+      <!-- Password -->
+      <div class="form-group">
+        <label for="password">
+          <i class="fas fa-lock"></i>
+          Password
+        </label>
+        <div class="input-wrapper">
+          <input
+            id="password"
+            type="password"
+            name="password"
+            [(ngModel)]="user.password"
+            #password="ngModel"
+            required
+            minlength="6"
+            placeholder="Enter your password"
+          />
+          <button type="button" class="toggle-password" (click)="togglePasswordVisibility()">
+            <i class="fas fa-eye" id="password-icon"></i>
+          </button>
+        </div>
+        <small class="error-message" *ngIf="password.invalid && password.touched">
+          <i class="fas fa-exclamation-circle"></i>
+          Password must be at least 6 characters
+        </small>
+      </div>
+
+      <!-- Referral Code -->
+      <div class="form-group">
+        <label for="referralCode">
+          <i class="fas fa-gift"></i>
+          Referral Code <span class="optional">(Optional)</span>
+        </label>
+        <div class="input-wrapper">
+          <input
+            id="referralCode"
+            type="text"
+            name="referralCode"
+            [(ngModel)]="user.referralCode"
+            placeholder="Enter referral code"
+          />
+        </div>
+      </div>
+
+      <!-- Remember Me -->
+      <div class="form-group checkbox-group">
+        <label class="checkbox-label">
+          <input type="checkbox" name="rememberMe" [(ngModel)]="user.rememberMe">
+          <span class="checkmark"></span>
+          Remember me
+        </label>
+      </div>
+
+      <!-- Login Button -->
+      <small class="error-message" *ngIf="errorMessage">
+        <i class="fas fa-exclamation-circle"></i>
+        {{ errorMessage }}
+      </small>
+
+      <button type="submit" [disabled]="loginForm.invalid || isLoading" class="login-btn">
+        <span class="btn-text">{{ isLoading ? 'Signing In...' : 'Sign In' }}</span>
+        <i class="fas fa-arrow-right"></i>
+      </button>
+
+      <!-- Extra Links -->
+      <div class="extra-links">
+        <a href="#" class="forgot-link">
+          <i class="fas fa-key"></i>
+          Forgot Password?
+        </a>
+        <a href="#" class="register-link" (click)="navigateToCreateAccount($event)">
+          <i class="fas fa-user-plus"></i>
+          Create Account
+        </a>
+      </div>
+    </form>
+
+    <!-- Social Login -->
+    <div class="social-login">
+      <div class="divider">
+        <span>or continue with</span>
+      </div>
+      <div class="social-buttons">
+        <button class="social-btn google-btn">
+          <i class="fab fa-google"></i>
+          Google
+        </button>
+        <button class="social-btn facebook-btn">
+          <i class="fab fa-facebook-f"></i>
+          Facebook
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

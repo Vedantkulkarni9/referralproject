@@ -1,0 +1,260 @@
+.opening-post-container {
+  border: 1px solid #d7dde4;
+  border-radius: 10px;
+  padding: 18px;
+  margin-bottom: 24px;
+  background: #ffffff;
+}
+
+.opening-post-container h3 {
+  margin-bottom: 12px;
+  font-size: 1.2rem;
+  color: #1c3d6a;
+}
+
+.opening-textarea {
+  width: 100%;
+  min-height: 100px;
+  padding: 10px 12px;
+  border: 1px solid #cbd2db;
+  border-radius: 6px;
+  resize: vertical;
+  margin-bottom: 12px;
+}
+
+.opening-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.upload-button {
+  padding: 10px 14px;
+  background: #4caf50;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.upload-button:hover {
+  background: #43a047;
+}
+
+.job-description-name {
+  margin-bottom: 12px;
+  font-size: 0.95rem;
+  color: #555;
+}
+
+.opening-post-button {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 6px;
+  background: #1976d2;
+  color: #fff;
+  cursor: pointer;
+}
+
+.opening-post-button:hover {
+  background: #165fa8;
+}
+
+.opening-card {
+  margin-top: 18px;
+  padding: 14px;
+  border: 1px solid #e3e9f2;
+  border-radius: 8px;
+  background: #fafbfc;
+}
+
+.opening-author {
+  margin-bottom: 8px;
+  font-weight: 700;
+  color: #1b1f2a;
+}
+
+.opening-comment-box {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.opening-comment-input {
+  flex: 1;
+  padding: 8px 10px;
+  border: 1px solid #cbd2db;
+  border-radius: 6px;
+}
+
+.opening-comment-button {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  background: #4caf50;
+  color: #fff;
+  cursor: pointer;
+}
+
+.opening-comment-button:hover {
+  background: #3d8c40;
+}
+
+.opening-interaction-stats {
+  display: flex;
+  gap: 12px;
+  margin: 10px 0;
+  font-size: 0.9rem;
+}
+
+.stat-badge {
+  background: #f0f3f7;
+  padding: 4px 10px;
+  border-radius: 16px;
+  color: #555;
+  display: inline-block;
+}
+
+.opening-buttons-row {
+  display: flex;
+  gap: 8px;
+  margin: 12px 0;
+  flex-wrap: wrap;
+}
+
+.opening-icon-button {
+  flex: 1;
+  min-width: 100px;
+  padding: 8px 12px;
+  border: 1px solid #cbd2db;
+  background: #ffffff;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+}
+
+.opening-icon-button:hover:not(:disabled) {
+  background: #f0f3f7;
+  border-color: #999;
+}
+
+.opening-icon-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.opening-icon-button.liked {
+  background: #c8e6c9;
+  border-color: #4caf50;
+  color: #2e7d32;
+  cursor: pointer;
+  opacity: 1;
+}
+
+.opening-icon-button.saving {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.opening-delete-button {
+  padding: 8px 12px;
+  background: #f44336;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+}
+
+.opening-delete-button:hover {
+  background: #d32f2f;
+}
+
+.opening-comments {
+  margin-top: 12px;
+}
+
+.opening-comments h4 {
+  margin-bottom: 8px;
+  font-size: 1rem;
+}
+
+.opening-comments ul {
+  list-style-type: disc;
+  padding-left: 18px;
+}
+
+.opening-comments li {
+  margin-bottom: 6px;
+}
+
+.opening-edit-box {
+  background: #f8f9fa;
+  border: 1px solid #cbd2db;
+  border-radius: 8px;
+  padding: 12px;
+  margin: 12px 0;
+}
+
+.opening-edit-textarea {
+  width: 100%;
+  min-height: 100px;
+  padding: 10px 12px;
+  border: 1px solid #cbd2db;
+  border-radius: 6px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  font-size: 0.95rem;
+  resize: vertical;
+  margin-bottom: 10px;
+  box-sizing: border-box;
+}
+
+.opening-edit-textarea:focus {
+  outline: none;
+  border-color: #1c3d6a;
+  box-shadow: 0 0 4px rgba(28, 61, 106, 0.2);
+}
+
+.opening-edit-buttons {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.opening-save-button {
+  padding: 8px 16px;
+  background: #1c3d6a;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.opening-save-button:hover {
+  background: #153052;
+}
+
+.opening-cancel-button {
+  padding: 8px 16px;
+  background: #f0f3f7;
+  color: #555;
+  border: 1px solid #cbd2db;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.opening-cancel-button:hover {
+  background: #e8ecf1;
+}

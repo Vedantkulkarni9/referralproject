@@ -1,0 +1,96 @@
+<div class="post-container">
+  <div class="post-input">
+    <textarea
+      [(ngModel)]="postText"
+      placeholder="What's on your mind?"
+      rows="3"
+      class="post-textarea"
+    ></textarea>
+    <div class="post-actions-top">
+      <label class="upload-button">
+        Upload Resume
+        <input type="file" accept=".pdf,.doc,.docx" (change)="onResumeChange($event)" hidden />
+      </label>
+      <button
+        type="button"
+        (click)="onPost()"
+        class="post-button"
+        [disabled]="isPosting || !postText.trim()"
+      >
+        {{ isPosting ? 'Posting...' : 'Post' }}
+      </button>
+    </div>
+    <div class="resume-name" *ngIf="resumeName">Selected: {{ resumeName }}</div>
+  </div>
+</div>
+
+<div *ngFor="let post of posts" class="post-container">
+  <div class="posted-content">
+    <div *ngIf="!post.isEditing">
+      <div class="post-author">{{ post.authorName }}</div>
+      <p>{{ post.text }}</p>
+    </div>
+
+    <div *ngIf="post.isEditing" class="post-edit-box">
+      <textarea
+        [(ngModel)]="post.editText"
+        rows="4"
+        class="post-edit-textarea"
+        placeholder="Edit post..."
+      ></textarea>
+      <div class="post-edit-buttons">
+        <button type="button" (click)="saveEdit(post)" class="post-save-button">Save</button>
+        <button type="button" (click)="cancelEdit(post)" class="post-cancel-button">Cancel</button>
+      </div>
+    </div>
+
+    <a
+      *ngIf="post.resume"
+      [href]="'http://localhost:3000' + post.resume.url"
+      target="_blank"
+      rel="noopener"
+    >
+      {{ post.resume.originalName }}
+    </a>
+  </div>
+
+  <div class="post-actions">
+    <button
+      type="button"
+      (click)="onLike(post)"
+      class="action-button like-button"
+      [class.liked]="post.isLiked"
+      [disabled]="!post._id || post.isLiking"
+    >
+      {{ post.isLiking ? 'Saving...' : post.isLiked ? 'Unlike' : 'Like' }} ({{ post.likes || 0 }})
+    </button>
+    <button class="action-button comment-button">
+      Comment
+    </button>
+    <button (click)="onShare(post)" class="action-button share-button">
+      Share
+    </button>
+    <button (click)="onEdit(post)" class="action-button edit-button">
+      Edit
+    </button>
+    <button (click)="onDelete(post)" class="action-button delete-button">
+      Delete
+    </button>
+  </div>
+
+  <div class="add-comment">
+    <input
+      [(ngModel)]="post.newComment"
+      placeholder="Add a comment..."
+      class="comment-input"
+    />
+    <button (click)="onComment(post)" class="comment-button">Add Comment</button>
+  </div>
+
+  <div class="comments-section" *ngIf="post.comments.length > 0">
+    <h4>Comments:</h4>
+    <ul>
+      <li *ngFor="let comment of post.comments">{{ getCommentText(comment) }}</li>
+    </ul>
+  </div>
+</div>
