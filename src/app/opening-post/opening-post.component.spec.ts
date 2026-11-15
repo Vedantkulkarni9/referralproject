@@ -324,16 +324,16 @@ describe('OpeningPostComponent', () => {
       expect(component.isPosting).toBe(false);
     });
 
-    it('should add opening locally on error', () => {
+    it('should retain the draft and show an error when posting fails', () => {
       openingService.createOpening.and.returnValue(throwError(new Error('Creation failed')));
       spyOn(console, 'error');
 
       component.openingText = 'New opening';
       component.onPostOpening();
 
-      expect(component.posts.length).toBe(1);
-      expect(component.posts[0].text).toBe('New opening');
-      expect(component.posts[0].authorName).toBe('Unknown User');
+      expect(component.posts.length).toBe(0);
+      expect(component.openingText).toBe('New opening');
+      expect(component.postingError).toContain('Unable to post');
       expect(component.isPosting).toBe(false);
     });
   });

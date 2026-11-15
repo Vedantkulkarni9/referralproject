@@ -4,10 +4,10 @@ import { Observable } from 'rxjs';
 
 @Injectable({ providedIn: 'root' })
 export class PostService {
-  private apiUrl = 'http://localhost:3000/api/posts';
+  private apiUrl = 'http://localhost:3000/api/posts'; //backend end point
 
   constructor(private http: HttpClient) {}
-
+//sends requests to backend
   getPosts(): Observable<any> {
     return this.http.get(this.apiUrl);
   }

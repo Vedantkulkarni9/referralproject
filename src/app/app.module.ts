@@ -12,6 +12,8 @@ import { ProfileComponent } from './profile/profile.component';
 import { PostComponent } from './post/post.component';
 import { OpeningPostComponent } from './opening-post/opening-post.component';
 import { LogoutComponent } from './auth/logout/logout.component';
+import { ChatComponent } from './chat/chat.component';
+import { ChatDockComponent } from './chat/chat-dock.component';
 
 @NgModule({
   declarations: [
@@ -21,7 +23,9 @@ import { LogoutComponent } from './auth/logout/logout.component';
     ProfileComponent,
     PostComponent,
     OpeningPostComponent,
-    LogoutComponent
+    LogoutComponent,
+    ChatComponent,
+    ChatDockComponent
   ],
   imports: [
     BrowserModule,

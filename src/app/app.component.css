@@ -1,10 +1,18 @@
 .app-nav {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
   display: flex;
   align-items: center;
   gap: 16px;
   padding: 14px 20px;
   background: #1976d2;
   color: #fff;
+}
+
+@media (max-width: 600px) {
+  .app-nav { gap: 10px; padding: 10px; flex-wrap: wrap; }
+  .app-nav a { font-size: 13px; }
 }
 
 .app-nav a {
@@ -17,10 +25,20 @@
   text-decoration: underline;
 }
 
-.app-nav-logout {
+.app-nav-account {
   margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
+.welcome-message { font-weight: 700; overflow-wrap: anywhere; }
  
 main {
   padding: 20px;
 }
+.unread-badge { background: #c62828; color: white; border-radius: 12px; padding: 2px 7px; font-size: 12px; }
+.chat-notification { position: fixed; right: 20px; bottom: 20px; z-index: 2000; display: flex; gap: 16px; align-items: flex-start; max-width: calc(100vw - 40px); padding: 18px; background: white; border-left: 4px solid #667eea; border-radius: 10px; box-shadow: 0 4px 24px #0003; }
+.chat-notification a { color: #222; text-decoration: none; overflow-wrap: anywhere; }
+.chat-notification span { display: block; margin-top: 6px; color: #495bc0; }
+.chat-notification button { background: transparent; border: 0; font-size: 22px; cursor: pointer; }
+.opening-notification { bottom: 135px; border-left-color: #168351; }

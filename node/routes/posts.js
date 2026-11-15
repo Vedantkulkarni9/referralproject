@@ -99,13 +99,13 @@ router.post('/', upload.single('resume'), async (req, res) => {
 /* Get All Posts */
 /* GET /api/posts */
 /* -------------------------------- */
-
+//router receives request
 router.get('/', async (req, res) => {
-
+//controller logic executes actuaL API
   try {
     const posts = await Post.find()
       .sort({ createdAt: -1 });
-
+//API sends response
     res.status(200).json({
       success: true,
       count: posts.length,

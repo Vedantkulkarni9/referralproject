@@ -27,6 +27,7 @@ export class OpeningPostComponent implements OnInit {
   jobDescriptionFile?: File;
   posts: OpeningPost[] = [];
   isPosting = false;
+  postingError = '';
 
   constructor(private openingService: OpeningPostService, private cdr: ChangeDetectorRef) {}
 
@@ -48,6 +49,7 @@ export class OpeningPostComponent implements OnInit {
   onPostOpening() {
     if (this.openingText.trim() || this.jobDescriptionFile) {
       this.isPosting = true;
+      this.postingError = '';
       console.log('Posting opening...', this.openingText, this.jobDescriptionFile);
       const formData = new FormData();
       formData.append('text', this.openingText);
@@ -71,21 +73,8 @@ export class OpeningPostComponent implements OnInit {
         error: (err) => {
           this.isPosting = false;
           console.error('Failed to create opening', err);
-          // fallback: add locally so user sees the post
-          const fallback: OpeningPost = {
-            id: String(Date.now()),
-            text: this.openingText,
-            authorName: this.getCurrentUserName(),
-            jobDescription: this.jobDescriptionName || undefined,
-            comments: [],
-            newComment: '',
-            isEditing: false,
-            editText: ''
-          };
-          this.posts.unshift(fallback);
-          this.openingText = '';
-          this.jobDescriptionName = '';
-          this.jobDescriptionFile = undefined;
+          this.postingError = err.status === 401 ? 'Please log in again to post an opening.'
+            : err.error?.error || 'Unable to post the opening. Please try again.';
         }
       });
     }

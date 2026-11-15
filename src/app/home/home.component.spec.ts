@@ -2,6 +2,8 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { HomeComponent } from './home.component';
 import { HttpClientTestingModule } from '@angular/common/http/testing';
 import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
+import { ChatNotificationService } from '../chat/chat-notification.service';
+import { OpeningNotificationService } from '../opening-post/opening-notification.service';
 
 describe('HomeComponent', () => {
   let component: HomeComponent;
@@ -13,6 +15,10 @@ describe('HomeComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
+      providers: [
+        { provide: ChatNotificationService, useValue: { count: 0 } },
+        { provide: OpeningNotificationService, useValue: { count: 0 } }
+      ],
       declarations: [HomeComponent],
       imports: [HttpClientTestingModule],
       schemas: [CUSTOM_ELEMENTS_SCHEMA]

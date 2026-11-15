@@ -1,20 +1,25 @@
 import express from 'express';
 import cors from 'cors';
-import dotenv from 'dotenv';
+import 'dotenv/config';
+import { createServer } from 'http';
+import { attachChatSocket } from './chat-socket.js';
 
 
 import profileRouter from './routes/profile.js';
 import postRouter from './routes/posts.js';
 import openingsRouter from './routes/openings.js';
 import authRouter from './routes/auth.js';
+import chatRouter from './routes/chat.js';
 import { connectDB } from './db.js';
+import { connectPostgres, pool } from './postgres.js';
 
 import path from 'path';
 import { fileURLToPath } from 'url';
 
-dotenv.config();
 
 const app = express();
+const server = createServer(app);
+app.locals.publishChat = attachChatSocket(server);
 
 const PORT = process.env.PORT || 3000;
 
@@ -28,6 +33,7 @@ const __dirname = path.dirname(__filename);
 app.use(cors());
 
 app.use(express.json());
+app.use('/api/chat', chatRouter);
 
 /* Static Upload Folder */
 
@@ -80,8 +86,12 @@ app.listen(PORT, () => {
 });
 */
 
-connectDB().then(() => {
-  app.listen(PORT, '0.0.0.0', () => {
+Promise.all([connectDB(), connectPostgres()]).then(() => {
+  server.listen(PORT, '0.0.0.0', () => {
      console.log(`Server running on http://localhost:${PORT}`);
   });
+}).catch(async error => {
+  console.error('Database initialization failed:', error.message);
+  await pool.end();
+  process.exit(1);
 });

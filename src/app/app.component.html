@@ -1,10 +1,29 @@
 <nav class="app-nav" *ngIf="showNav">
   <a routerLink="/home" routerLinkActive="active">Home</a>
+  <a routerLink="/chat" routerLinkActive="active">Chat <span *ngIf="notifications.count" class="unread-badge">{{ notifications.count }} unread</span></a>
   <a routerLink="/login" routerLinkActive="active" *ngIf="showLoginLink">Login</a>
   <a routerLink="/profile" routerLinkActive="active" *ngIf="showMainNavLinks">Profile</a>
-  <a routerLink="/openings" routerLinkActive="active" *ngIf="showMainNavLinks">Post Openings</a>
-  <app-logout class="app-nav-logout"></app-logout>
+  <a routerLink="/openings" routerLinkActive="active" *ngIf="showMainNavLinks" (click)="openingNotifications.read()">Post Openings <span *ngIf="openingNotifications.count" class="unread-badge">{{ openingNotifications.count }} new</span></a>
+  <div class="app-nav-account">
+    <span *ngIf="welcomeName" class="welcome-message">Welcome {{ welcomeName }}</span>
+    <app-logout></app-logout>
+  </div>
+  <app-chat-dock *ngIf="showChatDock" [hidden]="onChatPage" [active]="!onChatPage"></app-chat-dock>
 </nav>
 <main>
   <router-outlet></router-outlet>
 </main>
+<aside *ngIf="notifications.notice as notice" class="chat-notification" role="status" aria-live="polite">
+  <a routerLink="/chat" [queryParams]="{ user: notice.senderId }" (click)="notifications.dismiss()">
+    <strong>New message from {{ notice.senderName }}</strong>
+    <span>Open conversation</span>
+  </a>
+  <button type="button" (click)="notifications.dismiss()" aria-label="Dismiss notification">&#215;</button>
+</aside>
+<aside *ngIf="openingNotifications.notice as opening" class="chat-notification opening-notification" role="status" aria-live="polite">
+  <a routerLink="/openings" (click)="openingNotifications.read(opening._id)">
+    <strong>{{ opening.authorName }} posted a new opening</strong>
+    <span>View openings</span>
+  </a>
+  <button type="button" (click)="openingNotifications.dismiss()" aria-label="Dismiss opening notification">&#215;</button>
+</aside>

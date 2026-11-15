@@ -13,8 +13,13 @@
         <li><a href="#profile">About Us</a></li>
       </ul>
       <div class="nav-actions">
+        <button type="button" class="btn-primary" routerLink="/chat">Chat <span *ngIf="notifications.count" class="unread-badge">{{ notifications.count }} unread</span></button>
+        <button type="button" *ngIf="openingNotifications.count" class="btn-primary" routerLink="/openings" (click)="openingNotifications.read()">{{ openingNotifications.count }} new openings</button>
         <button class="btn-primary">Get Started</button>
-        <app-logout></app-logout>
+        <div class="nav-account">
+          <span class="welcome-message" *ngIf="currentUserName">Welcome {{ currentUserName }}</span>
+          <app-logout></app-logout>
+        </div>
       </div>
     </div>
   </nav>
@@ -24,9 +29,6 @@
 <section class="hero" id="home">
   <div class="hero-container">
     <div class="hero-content">
-      <p class="welcome-message" *ngIf="currentUserName">
-        Welcome {{ currentUserName }}
-      </p>
       <h1 class="hero-title">
         Build Your Network Through
         <span class="highlight">Referrals</span>

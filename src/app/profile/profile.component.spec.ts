@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ProfileComponent } from './profile.component';
-import { LoginService } from '../auth/login/login.service';
+import { ProfileService } from './profile.service';
 import { ActivatedRoute } from '@angular/router';
 import { HttpClientTestingModule } from '@angular/common/http/testing';
 import { FormsModule } from '@angular/forms';
@@ -9,11 +9,11 @@ import { of, throwError } from 'rxjs';
 describe('ProfileComponent', () => {
   let component: ProfileComponent;
   let fixture: ComponentFixture<ProfileComponent>;
-  let loginService: jasmine.SpyObj<LoginService>;
+  let profileService: jasmine.SpyObj<ProfileService>;
   let activatedRoute: any;
 
   beforeEach(async () => {
-    const loginServiceSpy = jasmine.createSpyObj('LoginService', ['createProfile']);
+    const profileServiceSpy = jasmine.createSpyObj('ProfileService', ['createProfile']);
     const activatedRouteMock = {
       queryParams: of({})
     };
@@ -22,12 +22,12 @@ describe('ProfileComponent', () => {
       declarations: [ProfileComponent],
       imports: [HttpClientTestingModule, FormsModule],
       providers: [
-        { provide: LoginService, useValue: loginServiceSpy },
+        { provide: ProfileService, useValue: profileServiceSpy },
         { provide: ActivatedRoute, useValue: activatedRouteMock }
       ]
     }).compileComponents();
 
-    loginService = TestBed.inject(LoginService) as jasmine.SpyObj<LoginService>;
+    profileService = TestBed.inject(ProfileService) as jasmine.SpyObj<ProfileService>;
     activatedRoute = TestBed.inject(ActivatedRoute);
   });
 
@@ -138,7 +138,7 @@ describe('ProfileComponent', () => {
       const mockForm = { valid: false };
       component.onSubmit(mockForm);
 
-      expect(loginService.createProfile).not.toHaveBeenCalled();
+      expect(profileService.createProfile).not.toHaveBeenCalled();
     });
 
     it('should require name, email, and password after trimming', () => {
@@ -159,7 +159,7 @@ describe('ProfileComponent', () => {
 
       component.onSubmit(mockForm);
 
-      expect(loginService.createProfile).not.toHaveBeenCalled();
+      expect(profileService.createProfile).not.toHaveBeenCalled();
       expect(mockForm.control.markAllAsTouched).toHaveBeenCalled();
       expect(component.errorMsg).toBe('Name, Email Id, and Password are required.');
     });
@@ -168,7 +168,7 @@ describe('ProfileComponent', () => {
       const mockForm = { valid: true, resetForm: jasmine.createSpy('resetForm') };
       const mockResponse = { message: 'Profile created successfully' };
 
-      loginService.createProfile.and.returnValue(of(mockResponse));
+      profileService.createProfile.and.returnValue(of(mockResponse));
 
       component.onSubmit(mockForm);
 
@@ -182,7 +182,7 @@ describe('ProfileComponent', () => {
       const mockForm = { valid: true, resetForm: jasmine.createSpy('resetForm') };
       const mockResponse = { message: 'Profile created successfully' };
 
-      loginService.createProfile.and.returnValue(of(mockResponse));
+      profileService.createProfile.and.returnValue(of(mockResponse));
 
       component.onSubmit(mockForm);
 
@@ -194,7 +194,7 @@ describe('ProfileComponent', () => {
       const mockForm = { valid: true, resetForm: jasmine.createSpy('resetForm') };
       const mockResponse = { message: 'Profile created successfully' };
 
-      loginService.createProfile.and.returnValue(of(mockResponse));
+      profileService.createProfile.and.returnValue(of(mockResponse));
 
       component.profile = {
         name: 'John Doe',
@@ -205,8 +205,8 @@ describe('ProfileComponent', () => {
 
       component.onSubmit(mockForm);
 
-      expect(loginService.createProfile).toHaveBeenCalled();
-      const call = loginService.createProfile.calls.mostRecent();
+      expect(profileService.createProfile).toHaveBeenCalled();
+      const call = profileService.createProfile.calls.mostRecent();
       const formData = call.args[0];
       expect(formData.get('name')).toBe('John Doe');
       expect(formData.get('email')).toBe('john@example.com');
@@ -217,7 +217,7 @@ describe('ProfileComponent', () => {
       const mockResponse = { message: 'Profile created successfully' };
       const mockFile = new File(['resume content'], 'resume.pdf');
 
-      loginService.createProfile.and.returnValue(of(mockResponse));
+      profileService.createProfile.and.returnValue(of(mockResponse));
 
       component.profile = {
         name: 'John Doe',
@@ -229,7 +229,7 @@ describe('ProfileComponent', () => {
 
       component.onSubmit(mockForm);
 
-      const call = loginService.createProfile.calls.mostRecent();
+      const call = profileService.createProfile.calls.mostRecent();
       const formData = call.args[0];
       expect(formData.get('resume')).toBe(mockFile);
     });
@@ -239,7 +239,7 @@ describe('ProfileComponent', () => {
       const mockResponse = { message: 'Profile created successfully' };
       const mockFile = new File(['cover letter content'], 'cover.pdf');
 
-      loginService.createProfile.and.returnValue(of(mockResponse));
+      profileService.createProfile.and.returnValue(of(mockResponse));
 
       component.profile = {
         name: 'John Doe',
@@ -251,7 +251,7 @@ describe('ProfileComponent', () => {
 
       component.onSubmit(mockForm);
 
-      const call = loginService.createProfile.calls.mostRecent();
+      const call = profileService.createProfile.calls.mostRecent();
       const formData = call.args[0];
       expect(formData.get('coverLetter')).toBe(mockFile);
     });
@@ -260,7 +260,7 @@ describe('ProfileComponent', () => {
       const mockForm = { valid: true, resetForm: jasmine.createSpy('resetForm') };
       const mockResponse = { message: 'Profile submitted successfully!' };
 
-      loginService.createProfile.and.returnValue(of(mockResponse));
+      profileService.createProfile.and.returnValue(of(mockResponse));
 
       component.profile = {
         name: 'John Doe',
@@ -278,7 +278,7 @@ describe('ProfileComponent', () => {
       const mockForm = { valid: true, resetForm: jasmine.createSpy('resetForm') };
       const mockResponse = { message: 'Profile created' };
 
-      loginService.createProfile.and.returnValue(of(mockResponse));
+      profileService.createProfile.and.returnValue(of(mockResponse));
 
       component.onSubmit(mockForm);
 
@@ -289,7 +289,7 @@ describe('ProfileComponent', () => {
       const mockForm = { valid: true, resetForm: jasmine.createSpy('resetForm') };
       const mockResponse = { message: 'Profile created' };
 
-      loginService.createProfile.and.returnValue(of(mockResponse));
+      profileService.createProfile.and.returnValue(of(mockResponse));
 
       component.resumeFile = new File(['resume'], 'resume.pdf');
       component.coverLetterFile = new File(['cover'], 'cover.pdf');
@@ -304,7 +304,7 @@ describe('ProfileComponent', () => {
       const mockForm = { valid: true, resetForm: jasmine.createSpy('resetForm') };
       const mockResponse = { message: 'Profile created' };
 
-      loginService.createProfile.and.returnValue(of(mockResponse));
+      profileService.createProfile.and.returnValue(of(mockResponse));
 
       component.onSubmit(mockForm);
 
@@ -315,7 +315,7 @@ describe('ProfileComponent', () => {
       const mockForm = { valid: true, resetForm: jasmine.createSpy('resetForm') };
       const mockError = { error: { error: 'Email already exists' } };
 
-      loginService.createProfile.and.returnValue(throwError(mockError));
+      profileService.createProfile.and.returnValue(throwError(mockError));
 
       component.profile = {
         name: 'John Doe',
@@ -333,7 +333,7 @@ describe('ProfileComponent', () => {
       const mockForm = { valid: true, resetForm: jasmine.createSpy('resetForm') };
       const mockError = { error: {} };
 
-      loginService.createProfile.and.returnValue(throwError(mockError));
+      profileService.createProfile.and.returnValue(throwError(mockError));
 
       component.profile = {
         name: 'John Doe',
@@ -351,7 +351,7 @@ describe('ProfileComponent', () => {
       const mockForm = { valid: true, resetForm: jasmine.createSpy('resetForm') };
       const mockError = { error: { error: 'Error' } };
 
-      loginService.createProfile.and.returnValue(throwError(mockError));
+      profileService.createProfile.and.returnValue(throwError(mockError));
 
       component.onSubmit(mockForm);
 

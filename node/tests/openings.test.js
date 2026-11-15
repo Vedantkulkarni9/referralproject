@@ -3,16 +3,24 @@ import test from 'node:test';
 import Opening from '../models/Opening.js';
 import openingsRouter from '../routes/openings.js';
 import { createTestApp, request } from './testApp.js';
+import { createToken } from '../auth-token.js';
+import OpeningNotificationState from '../models/OpeningNotificationState.js';
+
+const alice = 'aaaaaaaaaaaaaaaaaaaaaaaa';
+const headers = () => ({ Authorization: `Bearer ${createToken({ id: alice })}` });
+const stateMethods = { findOne: OpeningNotificationState.findOne, updateOne: OpeningNotificationState.updateOne };
 
 const originalMethods = {
   create: Opening.create,
   find: Opening.find,
   findById: Opening.findById,
-  findByIdAndDelete: Opening.findByIdAndDelete
+  findByIdAndDelete: Opening.findByIdAndDelete,
+  countDocuments: Opening.countDocuments
 };
 
 test.afterEach(() => {
   Object.assign(Opening, originalMethods);
+  Object.assign(OpeningNotificationState, stateMethods);
 });
 
 test('creates an opening with trimmed text', async () => {
@@ -21,17 +29,20 @@ test('creates an opening with trimmed text', async () => {
 
   Opening.create = async payload => {
     createPayload = payload;
+    assert.equal(new Opening(payload).authorId, alice);
     return createdOpening;
   };
 
   const app = createTestApp(openingsRouter);
   const response = await request(app, '/', {
     method: 'POST',
-    body: JSON.stringify({ text: '  Node developer needed  ' })
+    body: JSON.stringify({ text: '  Node developer needed  ' }),
+    headers: headers()
   });
 
   assert.equal(response.status, 201);
   assert.deepEqual(createPayload, {
+    authorId: alice,
     text: 'Node developer needed',
     authorName: 'Unknown User',
     jobDescription: null
@@ -58,7 +69,7 @@ test('creates an opening with trimmed author name', async () => {
     body: JSON.stringify({
       text: 'Frontend developer needed',
       authorName: '  Vedant Kulkarni  '
-    })
+    }), headers: headers()
   });
 
   assert.equal(response.status, 201);
@@ -74,7 +85,7 @@ test('rejects an empty opening', async () => {
   const app = createTestApp(openingsRouter);
   const response = await request(app, '/', {
     method: 'POST',
-    body: JSON.stringify({ text: '' })
+    body: JSON.stringify({ text: '' }), headers: headers()
   });
 
   assert.equal(response.status, 400);

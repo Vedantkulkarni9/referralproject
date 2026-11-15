@@ -4,6 +4,9 @@ import multer from 'multer';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import Opening from '../models/Opening.js';
+import mongoose from 'mongoose';
+import OpeningNotificationState from '../models/OpeningNotificationState.js';
+import { requireAuth } from '../auth-token.js';
 
 const router = express.Router();
 
@@ -48,7 +51,7 @@ const upload = multer({
 });
 
 // POST /api/openings
-router.post('/', upload.single('jobDescription'), async (req, res) => {
+router.post('/', requireAuth, upload.single('jobDescription'), async (req, res) => {
   try {
     const { text, authorName } = req.body;
     const jobDescription = req.file || null;
@@ -61,6 +64,7 @@ router.post('/', upload.single('jobDescription'), async (req, res) => {
     }
 
     const newOpening = await Opening.create({
+      authorId: req.userId,
       text: text.trim(),
       authorName: authorName?.trim() || 'Unknown User',
       jobDescription: jobDescription
@@ -83,6 +87,35 @@ router.post('/', upload.single('jobDescription'), async (req, res) => {
       success: false,
       error: 'Server Error'
     });
+  }
+});
+
+router.get('/notifications', requireAuth, async (req, res) => {
+  try {
+    const state = await OpeningNotificationState.findOne({ userId: req.userId }).lean();
+    const query = { authorId: { $exists: true, $ne: req.userId } };
+    if (state) query._id = { $gt: state.through };
+    const [data, count] = await Promise.all([
+      Opening.find(query).sort({ _id: -1 }).limit(20).select('_id authorName text').lean(),
+      Opening.countDocuments(query)
+    ]);
+    res.json({ data, count });
+  } catch {
+    res.status(500).json({ error: 'Unable to load opening notifications.' });
+  }
+});
+
+router.post('/notifications/read', requireAuth, async (req, res) => {
+  const { through } = req.body;
+  if (typeof through !== 'string' || !/^[a-fA-F0-9]{24}$/.test(through)) {
+    return res.status(400).json({ error: 'Invalid opening.' });
+  }
+  try {
+    await OpeningNotificationState.updateOne({ userId: req.userId },
+      { $max: { through: new mongoose.Types.ObjectId(through) } }, { upsert: true });
+    res.json({ success: true });
+  } catch {
+    res.status(500).json({ error: 'Unable to mark opening notifications as read.' });
   }
 });
 

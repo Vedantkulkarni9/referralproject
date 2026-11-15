@@ -33,6 +33,7 @@ const commentSchema = new mongoose.Schema(
 
 const openingSchema = new mongoose.Schema(
   {
+    authorId: { type: String, index: true },
     text: {
       type: String,
       required: true,

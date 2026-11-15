@@ -1,5 +1,6 @@
 <div class="opening-post-container">
   <h3>Post an Opening</h3>
+  <p *ngIf="postingError" role="alert">{{ postingError }}</p>
   <textarea
     [(ngModel)]="openingText"
     rows="4"

@@ -105,8 +105,10 @@ body {
   justify-content: flex-end;
   gap: 15px;
 }
+.nav-account { display: flex; align-items: center; gap: 12px; }
 
 /* Buttons */
+.unread-badge { background: #b71c1c; color: white; border-radius: 12px; padding: 2px 7px; font-size: 12px; }
 .btn-primary {
   background: linear-gradient(135deg, #667eea, #764ba2);
   color: white;
@@ -189,10 +191,10 @@ body {
 
 .welcome-message {
   display: inline-block;
-  margin-bottom: 8px;
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 700;
-  color: #fff;
+  color: #333;
+  overflow-wrap: anywhere;
 }
 
 .hero-title {
@@ -503,6 +505,7 @@ body {
 
   .nav-actions {
     justify-content: center;
+    flex-wrap: wrap;
   }
 
   .hero-container {

@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable } from 'rxjs';
 
 @Injectable({ providedIn: 'root' })
@@ -17,7 +17,9 @@ export class OpeningPostService {
   }
 
   createOpening(formData: FormData): Observable<any> {
-    return this.http.post(this.apiUrl, formData);
+    return this.http.post(this.apiUrl, formData, {
+      headers: new HttpHeaders({ Authorization: `Bearer ${localStorage.getItem('authToken') || ''}` })
+    });
   }
 
   likeOpening(id: string): Observable<any> {

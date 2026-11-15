@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { LoginService } from '../auth/login/login.service';
+import { ProfileService } from './profile.service';
 
 @Component({
   selector: 'app-profile',
@@ -25,7 +25,7 @@ export class ProfileComponent implements OnInit {
   isCreateMode = false;
 
   constructor(
-    private loginService: LoginService,
+    private profileService: ProfileService,
     private route: ActivatedRoute
   ) {}
 
@@ -75,7 +75,7 @@ export class ProfileComponent implements OnInit {
       if (this.coverLetterFile) {
         formData.append('coverLetter', this.coverLetterFile);
       }
-      this.loginService.createProfile(formData).subscribe({
+      this.profileService.createProfile(formData).subscribe({
 
         next: (res: any) => {
           this.successMsg = res?.message || 'Profile submitted successfully!';

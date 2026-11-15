@@ -1,0 +1,50 @@
+<section class="chat-page" [class.floating]="floating" [class.has-conversation]="!!selected">
+  <div class="page-heading" *ngIf="!floating"><h1>Chats</h1><p class="intro">A little conversation can open a new opportunity.</p></div>
+  <p *ngIf="error" class="error" role="alert">{{ error }}</p>
+  <div class="chat-layout">
+    <aside class="contacts" aria-label="Chat contacts">
+      <div class="contacts-heading"><h2>People</h2><button type="button" (click)="loadUsers()" [disabled]="loadingUsers" title="Refresh people">Refresh</button></div>
+      <label [attr.for]="floating ? 'dock-contact-search' : 'contact-search'">Find someone</label>
+      <input [id]="floating ? 'dock-contact-search' : 'contact-search'" type="search" [(ngModel)]="search" placeholder="Search chats">
+      <p *ngIf="loadingUsers" role="status">Loading contacts…</p>
+      <p *ngIf="!loadingUsers && !users.length">No contacts yet. Create another account to start a conversation.</p>
+      <p *ngIf="!loadingUsers && users.length && !filteredUsers.length">No matching people.</p>
+      <button type="button" class="contact" *ngFor="let user of filteredUsers" (click)="select(user)"
+        [class.selected]="selected?.id === user.id" [attr.aria-pressed]="selected?.id === user.id" [disabled]="sending">
+        <span class="avatar" aria-hidden="true">{{ user.name.charAt(0) | uppercase }}</span>
+        <span class="contact-details"><strong>{{ user.name }}</strong><small>{{ notifications.countFor(user.id) ? notifications.countFor(user.id) + ' unread messages' : 'Start a conversation' }}</small></span>
+      </button>
+    </aside>
+    <div class="conversation" *ngIf="selected; else chooseContact">
+      <header>
+        <button *ngIf="floating" type="button" class="back-button" (click)="backToPeople()" [disabled]="sending" aria-label="Back to people">&#8592;</button>
+        <span class="avatar" aria-hidden="true">{{ selected.name.charAt(0) | uppercase }}</span>
+        <div><h2>{{ selected.name }}</h2><span>Direct conversation</span></div>
+      </header>
+      <div class="messages" #messageList aria-label="Conversation messages" [attr.aria-busy]="loadingMessages">
+        <button type="button" *ngIf="hasMore" (click)="loadOlder()" [disabled]="loadingOlder">{{ loadingOlder ? 'Loading…' : 'Load earlier messages' }}</button>
+        <p *ngIf="loadingMessages" role="status">Loading conversation…</p>
+        <p class="empty" *ngIf="!loadingMessages && !messages.length">Say hello and start a conversation.</p>
+        <article *ngFor="let message of messages; trackBy: trackMessage" class="message" [class.mine]="message.senderId === currentUserId">
+          <span class="sender">{{ message.senderId === currentUserId ? 'You' : selected.name }}</span>
+          <p>{{ message.text }}</p>
+          <time [attr.datetime]="message.createdAt">{{ message.createdAt | date:'MMM d, h:mm a' }}</time>
+        </article>
+      </div>
+      <form class="composer" (ngSubmit)="send()">
+        <label [attr.for]="floating ? 'dock-chat-message' : 'chat-message'">Message</label>
+        <div class="compose-row">
+          <button type="button" class="emoji-toggle" (click)="showEmoji = !showEmoji" [attr.aria-expanded]="showEmoji" aria-label="Choose emoji" [disabled]="sending || loadingMessages">&#9786;</button>
+          <textarea [id]="floating ? 'dock-chat-message' : 'chat-message'" name="message" [(ngModel)]="draft" maxlength="2000" rows="2" (keydown)="onMessageKeydown($event)"
+            placeholder="Write a message…" [disabled]="sending || loadingMessages" required></textarea>
+          <button type="submit" class="send-button" [disabled]="sending || loadingMessages || !draft.trim()" [attr.aria-label]="sending ? 'Sending message' : 'Send message'" title="Send message">&#10148;</button>
+        </div>
+        <div *ngIf="showEmoji" class="emoji-picker" aria-label="Emoji choices"><button type="button" *ngFor="let emoji of emojis" (click)="addEmoji(emoji)" [attr.aria-label]="'Insert ' + emoji">{{ emoji }}</button></div>
+        <div class="composer-actions"><small>{{ draft.length }}/2000</small>
+          <small>{{ sending ? 'Sending…' : 'Enter to send · Shift+Enter for a new line' }}</small>
+        </div>
+      </form>
+    </div>
+    <ng-template #chooseContact><div class="conversation empty-panel"><span class="empty-icon" aria-hidden="true">&#9993;</span><h2>Your conversations</h2><p>Choose a person to start chatting.</p></div></ng-template>
+  </div>
+</section>

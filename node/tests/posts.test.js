@@ -17,12 +17,13 @@ test.afterEach(() => {
 
 test('creates a post with trimmed text', async () => {
   const createdPost = { _id: 'post-1', text: 'Referral for backend role', resume: null };
+  //createdPost =db response
   let createPayload;
 
   Post.create = async payload => {
     createPayload = payload;
     return createdPost;
-  };
+  };    //Pretends MongoDB saved successfully.
 
   const app = createTestApp(postRouter);
   const response = await request(app, '/', {

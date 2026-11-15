@@ -1,10 +1,11 @@
 import express from 'express';
-import crypto from 'crypto';
 import fs from 'fs';
 import multer from 'multer';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import Profile from '../models/Profile.js';
+import Credentials from '../credentials.js';
+import { hashPassword } from '../passwords.js';
 
 const router = express.Router();
 
@@ -32,13 +33,6 @@ const allowedFileTypes = [
   'application/msword',
   'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
 ];
-
-function hashPassword(password) {
-  return crypto
-    .createHash('sha256')
-    .update(password)
-    .digest('hex');
-}
 
 const upload = multer({
   storage,
@@ -68,14 +62,14 @@ router.post(
       const resume = req.files?.resume?.[0] || null;
       const coverLetter = req.files?.coverLetter?.[0] || null;
 
-      if (!name || !email || !phone || !password) {
+      if (![name, email, phone, password].every(value => typeof value === 'string' && value.trim())) {
         return res.status(400).json({
           success: false,
           error: 'Name, email, phone, and password are required.'
         });
       }
 
-      if (!/^\S+@\S+\.\S+$/.test(email)) {
+      if (!/^\S+@\S+\.\S+$/.test(email.trim())) {
         return res.status(400).json({
           success: false,
           error: 'Enter a valid email address.'
@@ -101,7 +95,7 @@ router.post(
         email: normalizedEmail
       });
 
-      if (existingProfile) {
+      if (existingProfile || await Credentials.findByEmail(normalizedEmail)) {
         return res.status(409).json({
           success: false,
           error: 'A profile with this email already exists.'
@@ -112,7 +106,6 @@ router.post(
         name: name.trim(),
         email: normalizedEmail,
         phone: phone.trim(),
-        passwordHash: hashPassword(password),
         resume: resume
           ? {
               fileName: resume.filename,
@@ -129,7 +122,15 @@ router.post(
           : null
       };
 
+      const passwordHash = await hashPassword(password);
       const profile = await Profile.create(profileData);
+      try {
+        await Credentials.create({ profileId: String(profile._id), email: normalizedEmail, passwordHash });
+      } catch (error) {
+        // The databases cannot share a transaction. Undo the new profile if SQL fails.
+        await Profile.deleteOne({ _id: profile._id });
+        throw error;
+      }
 
       res.status(201).json({
         success: true,
@@ -160,7 +161,7 @@ router.get('/', async (req, res) => {
 });
 
 function handleProfileError(error, res) {
-  if (error.code === 11000) {
+  if (error.code === 11000 || error.code === '23505') {
     return res.status(409).json({
       success: false,
       error: 'A profile with this email already exists.'
@@ -174,7 +175,7 @@ function handleProfileError(error, res) {
     });
   }
 
-  if (error.message) {
+  if (error.name === 'ValidationError') {
     return res.status(400).json({
       success: false,
       error: error.message

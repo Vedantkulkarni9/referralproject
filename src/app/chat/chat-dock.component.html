@@ -1,0 +1,17 @@
+<button #launcher type="button" class="chat-launcher" (click)="toggle()"
+  aria-label="Chats" [attr.aria-expanded]="opened && !minimized" aria-controls="chat-dropdown" title="Chats" [class.active]="opened && !minimized">
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3C6.5 3 3 6.6 3 11.2c0 2.6 1.2 4.8 3.3 6.3V21l3.4-1.9c.7.2 1.5.3 2.3.3 5.5 0 9-3.6 9-8.2S17.5 3 12 3Z" fill="currentColor"/><path d="m7 14 4-5 3 2 3-2-4 5-3-2-3 2Z" fill="white"/></svg>
+  <span *ngIf="notifications.count" class="unread-badge">{{ notifications.count }}</span>
+</button>
+<section *ngIf="opened" [hidden]="minimized" id="chat-dropdown" class="chat-dock" aria-label="Chats">
+  <div class="dock-toolbar">
+    <h2 class="dock-title">Chats</h2>
+    <div>
+      <a routerLink="/chat" aria-label="Open full chat page" title="Open full chat page">&#8599;</a>
+      <button type="button" (click)="minimized = true" aria-label="Minimize chat" title="Minimize">&#8722;</button>
+      <button type="button" (click)="close()" aria-label="Close chat" title="Close">&#215;</button>
+    </div>
+  </div>
+  <app-chat [floating]="true" [active]="active && !minimized"></app-chat>
+  <a class="all-chats" routerLink="/chat" (click)="minimized = true">See all chats</a>
+</section>

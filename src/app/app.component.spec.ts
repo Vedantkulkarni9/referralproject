@@ -5,16 +5,27 @@ import { RouterTestingModule } from '@angular/router/testing';
 import { Router } from '@angular/router';
 import { AppComponent } from './app.component';
 import { LogoutComponent } from './auth/logout/logout.component';
+import { Component, Input } from '@angular/core';
+import { ChatNotificationService } from './chat/chat-notification.service';
+import { OpeningNotificationService } from './opening-post/opening-notification.service';
+
+@Component({ selector: 'app-chat-dock', template: '' })
+class ChatDockStubComponent { @Input() active = true; }
 
 describe('AppComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
+      providers: [
+        { provide: ChatNotificationService, useValue: { count: 0 } },
+        { provide: OpeningNotificationService, useValue: { count: 0 } }
+      ],
       imports: [
         RouterTestingModule
       ],
       declarations: [
         AppComponent,
-        LogoutComponent
+        LogoutComponent,
+        ChatDockStubComponent
       ],
     }).compileComponents();
   });

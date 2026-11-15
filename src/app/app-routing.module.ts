@@ -5,8 +5,10 @@ import { HomeComponent } from './home/home.component';
 import { ProfileComponent } from './profile/profile.component';
 import { OpeningPostComponent } from './opening-post/opening-post.component';
 import { LogoutComponent } from './auth/logout/logout.component';
+import { ChatComponent } from './chat/chat.component';
 
 const routes: Routes = [
+  { path: 'chat', component: ChatComponent },
   { path: 'login', component: LoginComponent },
   { path: 'home', component: HomeComponent },
   { path: 'profile', component: ProfileComponent },

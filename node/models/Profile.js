@@ -37,10 +37,6 @@ const profileSchema = new mongoose.Schema(
       required: true,
       trim: true
     },
-    passwordHash: {
-      type: String,
-      required: true
-    },
     resume: {
       type: uploadedFileSchema,
       default: null

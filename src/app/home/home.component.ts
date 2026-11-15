@@ -1,4 +1,6 @@
 import { Component, OnInit } from '@angular/core';
+import { ChatNotificationService } from '../chat/chat-notification.service';
+import { OpeningNotificationService } from '../opening-post/opening-notification.service';
 
 @Component({
   selector: 'app-home',
@@ -8,7 +10,7 @@ import { Component, OnInit } from '@angular/core';
 export class HomeComponent implements OnInit {
   currentUserName = '';
 
-  constructor() { }
+  constructor(public notifications: ChatNotificationService, public openingNotifications: OpeningNotificationService) { }
 
   ngOnInit(): void {
     this.currentUserName = this.getCurrentUserName();
@@ -26,7 +28,7 @@ export class HomeComponent implements OnInit {
       const name = user?.name?.trim();
 
       if (name) {
-        return name;
+        return name.split(/\s+/)[0];
       }
 
       return user?.email?.split('@')[0]?.trim() || '';
